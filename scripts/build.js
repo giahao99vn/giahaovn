@@ -30,7 +30,8 @@ function run() {
   // Nạp dữ liệu với một đối tượng window giả
   const window = {};
   ["js/config.js", "js/i18n.js", "js/products.js", "js/render.js"].forEach((f) => new Function("window", read(f))(window));
-  const CFG = window.SITE_CONFIG, DICT = window.I18N, LANGS = window.LANGS, PRODUCTS = window.PRODUCTS, Render = window.Render;
+  const CFG = window.SITE_CONFIG, DICT = window.I18N, LANGS = window.LANGS, Render = window.Render;
+  const PRODUCTS = (window.PRODUCTS || []).filter((p) => !p.hidden);
   const esc = Render.esc;
   const template = read("src/index.template.html");
 
@@ -126,7 +127,7 @@ function run() {
           image: `${SITE}/assets/og-image.jpg`,
           description: t("meta.desc"),
           telephone: CFG.phoneIntl,
-          ...(CFG.showPrices ? { priceRange: "39.000₫ - 650.000₫" } : {}),
+          ...(CFG.showPrices ? { priceRange: "99.000₫ - 899.000₫" } : {}),
           address: {
             "@type": "PostalAddress",
             streetAddress: CFG.address.street,
@@ -152,7 +153,7 @@ function run() {
             contactType: "customer service",
             availableLanguage: ["Vietnamese", "English"]
           },
-          knowsAbout: ["3D printing", "In 3D", "Multicolor 3D printing", "CNC wood milling", "Phay gỗ CNC", "Phay nhôm CNC", "Ví cơ khí EDC", "Ốp giáp Smartkey"],
+          knowsAbout: ["Phay nhôm CNC 6061", "CNC aluminum milling", "In 3D kỹ thuật", "Multicolor 3D printing", "Ví cơ khí EDC", "Ốp giáp Smartkey", "Phụ kiện bàn làm việc"],
           ...(CFG.sameAs && CFG.sameAs.length ? { sameAs: CFG.sameAs } : {})
         },
         {
@@ -230,8 +231,6 @@ function run() {
       lang, root, url: urlFor(lang), siteUrl: SITE, hreflang, ogLocaleAlt, langLinks, footerLangs,
       langShort: L.short, jsonld: jsonText, bento: R.bento(PRODUCTS), grid: R.grid(PRODUCTS),
       zalo: CFG.zalo, phone: CFG.phone, phoneDisplay: esc(CFG.phoneDisplay),
-      fbUrl: (CFG.social && CFG.social.facebook && CFG.social.facebook.url) || "#",
-      fbHandle: esc((CFG.social && CFG.social.facebook && CFG.social.facebook.handle) || "@giahaoone"),
       igUrl: (CFG.social && CFG.social.instagram && CFG.social.instagram.url) || "#",
       igHandle: esc((CFG.social && CFG.social.instagram && CFG.social.instagram.handle) || "@giahaoone"),
       tiktokUrl: (CFG.social && CFG.social.tiktok && CFG.social.tiktok.url) || "#",

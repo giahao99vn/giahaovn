@@ -22,22 +22,20 @@ window.SITE_CONFIG = {
   mapQuery: "Định An, Gò Quao, Kiên Giang, Việt Nam",
 
   social: {
-    facebook: { url: "https://www.facebook.com/giahaoone", handle: "@giahaoone" },
     instagram: { url: "https://www.instagram.com/giahaoone", handle: "@giahaoone" },
     tiktok: { url: "https://www.tiktok.com/@giahaoone", handle: "@giahaoone" }
   },
 
-  // Thêm link mạng xã hội khi có (Facebook, TikTok, YouTube, Shopee, Google Business...)
+  // Thêm link mạng xã hội khi có (TikTok, Instagram, YouTube, Shopee, Google Business...)
   sameAs: [
-    "https://www.facebook.com/giahaoone",
     "https://www.instagram.com/giahaoone",
     "https://www.tiktok.com/@giahaoone"
   ],
 
   // Chế độ hiển thị giá bán & khai báo người bán (Schema.org Offer):
-  // - false (mặc định): Ẩn toàn bộ giá bán (Website trưng bày / giới thiệu sản phẩm thuần túy, không cần thông báo Bộ Công Thương).
-  // - true: Hiển thị giá bán trên thẻ sản phẩm, cửa sổ chi tiết và bật Google Merchant Listings (bật sau khi đã thông báo Bộ Công Thương).
-  showPrices: false,
+  // - true: Hiển thị giá công khai ("Từ ...đ · Miễn phí khắc tên/biển số") trên thẻ sản phẩm, cửa sổ chi tiết và JSON-LD.
+  // - false: Ẩn toàn bộ giá bán.
+  showPrices: true,
 
   // Cấu hình vận chuyển & đổi trả cho Google Merchant Listings (chỉ kích hoạt khi showPrices: true)
   shipping: {

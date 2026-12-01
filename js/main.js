@@ -6,7 +6,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const CFG = window.SITE_CONFIG;
   const DICT = window.I18N;
-  const PRODUCTS = window.PRODUCTS || [];
+  const PRODUCTS = (window.PRODUCTS || []).filter((p) => !p.hidden);
   const ROOT = document.documentElement.dataset.root || "";
   const MACHINE = { max4: "Qidi Max 4", u1: "Snapmaker U1", cnc: null };
 
@@ -15,12 +15,11 @@
   const pickLang = () => {
     const q = new URLSearchParams(location.search).get("lang");
     if (supported.includes(q)) return q;
-    const htmlLang = document.documentElement.lang;
-    if (ROOT && supported.includes(htmlLang)) return htmlLang;
-    const saved = localStorage.getItem("lang");
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (_) {}
     if (supported.includes(saved)) return saved;
-    const nav = (navigator.language || "").slice(0, 2);
-    if (nav && nav !== "vi" && supported.includes("en")) return "en";
+    const htmlLang = document.documentElement.lang;
+    if (supported.includes(htmlLang)) return htmlLang;
     return CFG.defaultLang;
   };
   let lang = pickLang();
@@ -57,9 +56,11 @@
     });
   });
 
-  const setLang = (code) => {
+  const setLang = (code, persist = true) => {
     lang = code;
-    try { localStorage.setItem("lang", code); } catch (_) {}
+    if (persist) {
+      try { localStorage.setItem("lang", code); } catch (_) {}
+    }
     document.documentElement.lang = code;
     document.title = t("meta.title");
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
@@ -80,15 +81,11 @@
 
   /* ---------- Contact wiring ---------- */
   const zaloURL = `https://zalo.me/${CFG.zalo}`;
-  const fbURL = CFG.social?.facebook?.url || "https://www.facebook.com/giahaoone";
   if ($("#zaloTile")) $("#zaloTile").href = zaloURL;
+  $$("[data-zalo-link]").forEach((el) => (el.href = zaloURL));
   if ($("#phoneTile")) $("#phoneTile").href = `tel:${CFG.phone}`;
   $$("[data-phone]").forEach((el) => (el.textContent = CFG.phoneDisplay));
   if (CFG.social) {
-    if ($("#fbTile") && CFG.social.facebook) {
-      $("#fbTile").href = CFG.social.facebook.url;
-      $$("[data-fb-handle]").forEach((el) => (el.textContent = CFG.social.facebook.handle));
-    }
     if ($("#igTile") && CFG.social.instagram) {
       $("#igTile").href = CFG.social.instagram.url;
       $$("[data-ig-handle]").forEach((el) => (el.textContent = CFG.social.instagram.handle));
@@ -164,6 +161,7 @@
     const cls = p.tech === "u1" ? "card__tag--multi"
       : p.tech === "cnc" ? "card__tag--wood"
       : p.tech === "alu" ? "card__tag--alu"
+      : p.tech === "combo" ? "card__tag--combo"
       : p.tech === "hybrid" ? "card__tag--hybrid" : "";
     return `<span class="card__tag ${cls}">${t("tag." + p.tech)}</span>`;
   };
@@ -212,8 +210,8 @@
           <h3>${L(p.name)}</h3>
           <p>${L(p.tagline)}</p>
           <div class="card__dots">${(p.colors || []).map((c) => `<span style="background:${c}"></span>`).join("")}</div>
+          ${CFG.showPrices && p.price ? `<div class="card__pricing"><div class="card__price-row"><span class="card__price">${L(p.price)}</span>${p.listPrice ? `<s class="card__listprice">${L(p.listPrice)}</s>` : ""}</div>${p.priceNote ? `<span class="card__perk">${L(p.priceNote)}</span>` : ""}</div>` : ""}
           <div class="card__foot">
-            ${CFG.showPrices && p.price ? `<span class="card__price">${L(p.price)}</span>` : ""}
             <span class="link-chevron">${t("card.more")}</span>
           </div>
         </div>
@@ -246,33 +244,63 @@
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
     currentProductId = p.id;
-    const machine = p.tech === "alu" ? t("sheet.aluTech")
+    const machine = (p.tech === "alu" || p.tech === "combo") ? t("sheet.aluTech")
       : p.tech === "hybrid" ? t("sheet.hybridTech")
       : (MACHINE[p.tech] || t("craft.c3.title"));
+    const variantsHTML = (CFG.showPrices && p.variants && p.variants.length)
+      ? `<div class="sheet__variants">${p.variants.map((v) => `
+          <div class="sheet__variant">
+            <span class="sheet__vname">${L(v.name)}</span>
+            <span class="sheet__vprice"><strong>${L(v.price)}</strong>${v.list ? ` <s>${L(v.list)}</s>` : ""}</span>
+          </div>`).join("")}</div>`
+      : "";
     body.innerHTML = `
       <div class="sheet__media"><img src="${ROOT + p.image}" alt="${L(p.name)}" width="900" height="900" /></div>
       <div class="sheet__info">
         ${tagHTML(p)}
         <h2>${L(p.name)}</h2>
+        ${CFG.showPrices && p.price ? `<div class="sheet__pricebar"><span class="sheet__price">${L(p.price)}</span>${p.listPrice ? `<s class="sheet__listprice">${L(p.listPrice)}</s>` : ""}${p.priceNote ? `<span class="sheet__perk">${L(p.priceNote)}</span>` : ""}</div>` : ""}
         <p class="tagline">${L(p.tagline)}</p>
         <p class="desc">${L(p.desc)}</p>
+        ${variantsHTML}
         <dl class="specs">
-          ${CFG.showPrices && p.price ? `<div><dt>${t("sheet.price")}</dt><dd class="specs__price">${L(p.price)}</dd></div>` : ""}
+          ${CFG.showPrices && !variantsHTML && (p.priceRange || p.price) ? `<div><dt>${t("sheet.price")}</dt><dd class="specs__price">${L(p.priceRange || p.price)}</dd></div>` : ""}
           <div><dt>${t("sheet.made")}</dt><dd>${machine}</dd></div>
           <div><dt>${t("sheet.material")}</dt><dd>${L(p.material)}</dd></div>
           <div><dt>${t("sheet.size")}</dt><dd>${L(p.size)}</dd></div>
+          ${p.inBox ? `<div><dt>${t("sheet.inBox")}</dt><dd>${L(p.inBox)}</dd></div>` : ""}
           <div><dt>${t("sheet.colors")}</dt><dd><span class="sheet__dots">${(p.colors || []).map((c) => `<span style="background:${c}" title="${c}"></span>`).join("")}</span></dd></div>
         </dl>
+        <p class="sheet__trust">${t("sheet.trustLine")}</p>
         <div class="sheet__actions">
           <a class="btn btn--primary" href="${zaloURL}" target="_blank" rel="noopener">${t("sheet.ask")}</a>
-          <a class="btn btn--secondary" href="${fbURL}" target="_blank" rel="noopener">${t("sheet.fb")}</a>
+          <button class="btn btn--secondary" id="copyOrderBtn" type="button">
+            <span>${t("sheet.copyOrder")}</span>
+          </button>
           <button class="btn btn--ghost" id="shareProductBtn" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>${t("sheet.share")}</span>
           </button>
           <a class="link-chevron" href="tel:${CFG.phone}">${t("sheet.call")}</a>
         </div>
       </div>`;
+    const orderBtn = $("#copyOrderBtn", body);
+    if (orderBtn) {
+      orderBtn.addEventListener("click", async () => {
+        const tmpl = lang === "en"
+          ? `Order: ${L(p.name)}\nOption / Color: \nEngraving text: \nPhone & Shipping address: `
+          : `Đặt hàng: ${L(p.name)}\nPhiên bản / Màu: \n${p.id === "op-smartkey" ? "Dòng xe & Biển số / SĐT khắc: " : "Nội dung muốn khắc: "}\nTên, SĐT & Địa chỉ nhận: `;
+        try {
+          await navigator.clipboard.writeText(tmpl);
+          orderBtn.classList.add("is-copied");
+          $("span", orderBtn).textContent = t("sheet.orderCopied");
+          setTimeout(() => {
+            orderBtn.classList.remove("is-copied");
+            $("span", orderBtn).textContent = t("sheet.copyOrder");
+          }, 2400);
+        } catch (_) {}
+      });
+    }
     const shareBtn = $("#shareProductBtn", body);
     if (shareBtn) {
       shareBtn.addEventListener("click", async () => {
@@ -327,7 +355,7 @@
   addEventListener("hashchange", checkDeepLink);
 
   /* ---------- Init ---------- */
-  setLang(lang);
+  setLang(lang, false);
   observeReveal();
   checkDeepLink();
 })();

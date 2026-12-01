@@ -144,12 +144,54 @@
         <div class="segmented reveal" id="filters" role="tablist">
           <span class="segmented__pill" id="segPill"></span>
           <button class="is-active" data-filter="all" data-i18n="filter.all">Tất cả</button>
-          <button data-filter="print" data-i18n="filter.print">In 3D</button>
-          <button data-filter="wood" data-i18n="filter.wood">Gỗ CNC</button>
-          <button data-filter="hybrid" data-i18n="filter.hybrid">Đa vật liệu</button>
+          <button data-filter="edc" data-i18n="filter.edc">Phụ kiện EDC</button>
+          <button data-filter="desk" data-i18n="filter.desk">Bàn làm việc</button>
         </div>
         <div class="grid" id="grid">{{grid}}
         </div>
+
+        <!-- ===== Combo Gift Bundles ===== -->
+        <div class="combos reveal" id="combos">
+          <div class="combos__head">
+            <p class="combos__eyebrow" data-i18n="combo.eyebrow">Gói ưu đãi quà tặng</p>
+            <h3 class="combos__title" data-i18n="combo.title">Combo đồng bộ. Tiết kiệm hơn.</h3>
+          </div>
+          <div class="combos__grid">
+            <article class="combo-card">
+              <span class="combo-card__badge" data-i18n="combo.c1.badge">Tiết kiệm 169.000đ · Miễn phí ship</span>
+              <h4 data-i18n="combo.c1.title">Combo Đôi Chủ Xe</h4>
+              <p class="combo-card__desc" data-i18n="combo.c1.desc">.</p>
+              <div class="combo-card__foot">
+                <div class="combo-card__pricing">
+                  <span class="combo-card__price" data-i18n="combo.c1.price">479.000đ</span>
+                  <s class="combo-card__list" data-i18n="combo.c1.list">648.000đ</s>
+                </div>
+                <a class="btn btn--primary btn--sm" href="https://zalo.me/{{zalo}}" target="_blank" rel="noopener" data-zalo-link data-i18n="combo.cta">Đặt combo qua Zalo</a>
+              </div>
+            </article>
+            <article class="combo-card combo-card--featured">
+              <span class="combo-card__badge" data-i18n="combo.c2.badge">Tiết kiệm đến 309.000đ · Miễn phí ship</span>
+              <h4 data-i18n="combo.c2.title">Full Set 3 Món GiaHao One</h4>
+              <p class="combo-card__desc" data-i18n="combo.c2.desc">.</p>
+              <div class="combo-card__foot">
+                <div class="combo-card__pricing">
+                  <span class="combo-card__price" data-i18n="combo.c2.price">829.000đ – 899.000đ</span>
+                  <s class="combo-card__list" data-i18n="combo.c2.list">1.138.000đ</s>
+                </div>
+                <a class="btn btn--primary btn--sm" href="https://zalo.me/{{zalo}}" target="_blank" rel="noopener" data-zalo-link data-i18n="combo.cta">Đặt combo qua Zalo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ===== Trust Bar ===== -->
+        <ul class="trustbar reveal" aria-label="{{t:trust.aria}}">
+          <li data-i18n="trust.t1">Chế tác &amp; khắc riêng trong 1–2 ngày</li>
+          <li data-i18n="trust.t2">Ship COD toàn quốc — Kiểm hàng trước khi thanh toán</li>
+          <li data-i18n="trust.t3">Miễn phí vận chuyển cho đơn Combo hoặc từ 450.000đ</li>
+          <li data-i18n="trust.t4">Bảo hành cơ cấu &amp; lò xo 12 tháng · Đổi mới 7 ngày</li>
+        </ul>
+        <p class="col__soon reveal" data-i18n="col.soon">.</p>
       </div>
     </section>
 
@@ -158,27 +200,33 @@
       <div class="wrap">
         <div class="section__head section__head--center reveal">
           <p class="eyebrow" data-i18n="craft.eyebrow">Chế tác</p>
-          <h2 class="display" id="craft-title" data-i18n-html="craft.title">Ba công nghệ.<br />Một tiêu chuẩn.</h2>
+          <h2 class="display" id="craft-title" data-i18n-html="craft.title">Bốn công đoạn.<br />Một tiêu chuẩn.</h2>
           <p class="lead" data-i18n="craft.sub">Mỗi sản phẩm được làm ra bằng công cụ phù hợp nhất với nó.</p>
         </div>
         <div class="craft">
           <article class="craft__card reveal">
+            <div class="craft__icon craft__icon--alu"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 4h8v14h-8z"/><path d="M22 18h4v9l-2 4-2-4z"/><path d="M6 36h36v8H6z"/><path d="M12 40h8M26 40h10"/></svg></div>
+            <p class="craft__label" data-i18n="craft.c3.label">Phay nhôm CNC</p>
+            <h3 data-i18n="craft.c3.title">2× CNC 3 trục</h3>
+            <p data-i18n="craft.c3.text">.</p>
+          </article>
+          <article class="craft__card reveal">
             <div class="craft__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6"/><path d="M14 14h20M24 14v8M20 22h8l-4 5z"/><path d="M14 36h20M16 32h16"/></svg></div>
-            <p class="craft__label" data-i18n="craft.c1.label">In 3D khổ lớn</p>
+            <p class="craft__label" data-i18n="craft.c1.label">In 3D kỹ thuật khổ lớn</p>
             <h3>Qidi Max 4</h3>
             <p data-i18n="craft.c1.text">.</p>
           </article>
           <article class="craft__card reveal">
             <div class="craft__icon craft__icon--multi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="18" r="8"/><circle cx="31" cy="18" r="8"/><circle cx="17" cy="31" r="8"/><circle cx="31" cy="31" r="8"/></svg></div>
-            <p class="craft__label" data-i18n="craft.c2.label">In 3D đa màu</p>
+            <p class="craft__label" data-i18n="craft.c2.label">In 3D đa đầu phun</p>
             <h3>Snapmaker U1</h3>
             <p data-i18n="craft.c2.text">.</p>
           </article>
           <article class="craft__card reveal">
-            <div class="craft__icon craft__icon--wood"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 4h8v14h-8z"/><path d="M22 18h4v9l-2 4-2-4z"/><path d="M6 36h36v8H6z"/><path d="M12 40h8M26 40h10"/></svg></div>
-            <p class="craft__label" data-i18n="craft.c3.label">Phay gỗ CNC</p>
-            <h3 data-i18n="craft.c3.title">CNC 3 trục</h3>
-            <p data-i18n="craft.c3.text">.</p>
+            <div class="craft__icon craft__icon--cut"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><rect x="12" y="16" width="11" height="16" rx="2"/><rect x="27" y="16" width="9" height="9" rx="2"/><path d="M27 31h9"/></svg></div>
+            <p class="craft__label" data-i18n="craft.c4.label">Cắt kỹ thuật số chính xác</p>
+            <h3>Brother SDX1200</h3>
+            <p data-i18n="craft.c4.text">.</p>
           </article>
         </div>
       </div>
@@ -232,14 +280,6 @@
             <span class="tile__k" data-i18n="contact.phone">.</span>
             <span class="tile__v" data-phone>{{phoneDisplay}}</span>
             <span class="link-chevron" data-i18n="contact.call">.</span>
-          </a>
-          <a class="tile tile--social reveal" id="fbTile" href="{{fbUrl}}" target="_blank" rel="noopener">
-            <span class="tile__icon tile__icon--round tile__icon--fb">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3z"/></svg>
-            </span>
-            <span class="tile__k" data-i18n="contact.fb">Facebook</span>
-            <span class="tile__v tile__v--md" data-fb-handle>{{fbHandle}}</span>
-            <span class="link-chevron" data-i18n="contact.fbCta">.</span>
           </a>
           <a class="tile tile--social reveal" id="igTile" href="{{igUrl}}" target="_blank" rel="noopener">
             <span class="tile__icon tile__icon--round tile__icon--ig">

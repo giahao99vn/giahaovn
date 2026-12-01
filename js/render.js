@@ -20,12 +20,13 @@
       const cls = p.tech === "u1" ? "card__tag--multi"
         : p.tech === "cnc" ? "card__tag--wood"
         : p.tech === "alu" ? "card__tag--alu"
+        : p.tech === "combo" ? "card__tag--combo"
         : p.tech === "hybrid" ? "card__tag--hybrid" : "";
       return `<span class="card__tag ${cls}">${esc(t("tag." + p.tech))}</span>`;
     };
 
     const bento = (products) => products
-      .filter((p) => p.featured)
+      .filter((p) => !p.hidden && p.featured)
       .sort((a, b) => a.featured.localeCompare(b.featured))
       .map((p) => `
         <button class="bento__tile bento__tile--${p.featured} reveal is-visible" data-id="${p.id}">
@@ -36,7 +37,7 @@
           </div>
         </button>`).join("");
 
-    const grid = (products) => products.map((p) => `
+    const grid = (products) => products.filter((p) => !p.hidden).map((p) => `
         <article class="card" data-id="${p.id}" data-cat="${p.cat}" id="p-${p.id}" tabindex="0" role="button" aria-label="${esc(L(p.name))}">
           <div class="card__media"><img src="${img(p)}" alt="${esc(alt(p))}" width="900" height="900" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')" /></div>
           <div class="card__body">
@@ -45,8 +46,8 @@
             <p>${esc(L(p.tagline))}</p>
             <p class="visually-hidden">${esc(L(p.desc))}</p>
             <div class="card__dots">${dots(p)}</div>
+            ${showPrices && p.price ? `<div class="card__pricing"><div class="card__price-row"><span class="card__price">${esc(L(p.price))}</span>${p.listPrice ? `<s class="card__listprice">${esc(L(p.listPrice))}</s>` : ""}</div>${p.priceNote ? `<span class="card__perk">${esc(L(p.priceNote))}</span>` : ""}</div>` : ""}
             <div class="card__foot">
-              ${showPrices && p.price ? `<span class="card__price">${esc(L(p.price))}</span>` : ""}
               <span class="link-chevron">${esc(t("card.more"))}</span>
             </div>
           </div>
