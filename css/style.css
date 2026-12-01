@@ -71,10 +71,10 @@ address { font-style: normal; }
 .nav.is-scrolled { box-shadow: 0 1px 0 rgba(0, 0, 0, .08); }
 .nav__inner { width: min(1080px, 100% - 44px); margin-inline: auto; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
-.wordmark svg, .wordmark__logo { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: multiply; }
+.wordmark svg, .wordmark__logo { width: 28px; height: 28px; object-fit: contain; }
 .wordmark--sm { font-size: 17px; gap: 7px; }
 .wordmark--sm .wordmark__logo { width: 22px; height: 22px; }
-.about__logo { width: 156px; height: auto; margin: 0 auto 24px; mix-blend-mode: multiply; }
+.about__logo { width: 156px; height: auto; margin: 0 auto 24px; }
 .nav__links { display: flex; gap: 32px; }
 .nav__links a { font-size: 13px; color: rgba(0, 0, 0, .8); transition: color .2s; letter-spacing: -.01em; }
 .nav__links a:hover, .nav__links a.is-active { color: #000; }
