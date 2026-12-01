@@ -38,10 +38,10 @@ window.PRODUCTS = [
     colors: ["#c8643b", "#1d1d1f", "#2f6fd6", "#9caf88"],
     price: { vi: "Từ 399.000đ", en: "From 399,000₫" },
     listPrice: { vi: "490.000đ", en: "490,000₫" },
-    priceRange: { vi: "399.000đ (Bản V2) · 479.000đ (Bản V3 tự phóng)", en: "399,000₫ (V2 Slider) · 479,000₫ (V3 Auto-Pop)" },
+    priceRange: { vi: "399.000đ (Bản V4) · 479.000đ (Bản V3 Pro tự phóng)", en: "399,000₫ (V4 Lever) · 479,000₫ (V3 Pro Auto-Pop)" },
     priceNote: { vi: "Miễn phí khắc tên / chữ ký", en: "Free name / signature engraving" },
     variants: [
-      { name: { vi: "Bản V2 — Trượt ngón cái dọc hông (đáy kín chống bụi)", en: "V2 — Side thumb slider (sealed bottom)" }, price: { vi: "399.000đ", en: "399,000₫" }, list: { vi: "490.000đ", en: "490,000₫" } },
+      { name: { vi: "Bản V4 — Gạt sườn 44° chuẩn cơ khí (đáy kín chống bụi)", en: "V4 — 44° Side Lever mechanism (sealed bottom)" }, price: { vi: "399.000đ", en: "399,000₫" }, list: { vi: "490.000đ", en: "490,000₫" } },
       { name: { vi: "Bản V3 Pro — Ấn nạp & Bấm nút cò tự phóng thẻ", en: "V3 Pro — Press-to-load & Auto-Pop trigger" }, price: { vi: "479.000đ", en: "479,000₫" }, list: { vi: "590.000đ", en: "590,000₫" } }
     ],
     name: { vi: "Ví Cơ Khí Quạt Thẻ", en: "Mechanical Card Wallet" },
@@ -121,10 +121,10 @@ window.PRODUCTS = [
     name: { vi: "Lịch Vạn Niên Gỗ Sóng & Mica Uốn", en: "Perpetual Block Desk Calendar" },
     tagline: { vi: "Xoay từng khối ngày, trượt vòng mica hổ phách.", en: "Turn multicolor date blocks, slide the amber acrylic cursor." },
     desc: {
-      vi: "Đế gỗ thông phay sóng đỡ bộ khối ngày/tháng in 3D đa màu chìm không phai, đi kèm vòng trượt đánh dấu ngày bằng Mica màu hổ phách phay CNC và gia nhiệt uốn chữ U.",
-      en: "A wave-milled pine base holding multicolor 3D-printed date cubes and month bars, accented by a heat-bent U-shaped amber acrylic sliding cursor."
+      vi: "Đế gỗ tần bì phay sóng đỡ bộ khối ngày/tháng in 3D đa màu chìm không phai, đi kèm vòng trượt đánh dấu ngày bằng Mica màu hổ phách phay CNC và gia nhiệt uốn chữ U.",
+      en: "A wave-milled ash base holding multicolor 3D-printed date cubes and month bars, accented by a heat-bent U-shaped amber acrylic sliding cursor."
     },
-    material: { vi: "PLA đa màu (U1), đế gỗ thông & mica hổ phách uốn", en: "Multicolor PLA, pine base & heat-bent amber acrylic" },
+    material: { vi: "PLA đa màu (U1), đế gỗ tần bì & mica hổ phách uốn", en: "Multicolor PLA, ash base & heat-bent amber acrylic" },
     size: { vi: "Khoảng 135 × 70 mm", en: "Approx. 135 × 70 mm" }
   },
   {
@@ -134,10 +134,10 @@ window.PRODUCTS = [
     name: { vi: "Trạm Đỡ Đồng Hồ & Tai Nghe", en: "Watch & Earbuds Rest Dock" },
     tagline: { vi: "Gối vải bố êm ái cho đồng hồ, hốc nỉ cho tai nghe.", en: "A soft canvas watch pillow and felt earbud well." },
     desc: {
-      vi: "Đế gỗ thông phay sóng có hốc lót nỉ cho hộp tai nghe, kết hợp trụ nghiêng in 3D PLA mờ và gối ôm đồng hồ bọc vải bố mộc giúp dây đeo không bị trầy xước.",
-      en: "A wave-carved pine base with a felt-lined earbud recess, paired with an angled matte PLA pillar and a natural cotton canvas watch pillow."
+      vi: "Đế gỗ tần bì phay sóng có hốc lót nỉ cho hộp tai nghe, kết hợp trụ nghiêng in 3D PLA mờ và gối ôm đồng hồ bọc vải bố mộc giúp dây đeo không bị trầy xước.",
+      en: "A wave-carved ash base with a felt-lined earbud recess, paired with an angled matte PLA pillar and a natural cotton canvas watch pillow."
     },
-    material: { vi: "Gỗ thông, PLA mờ, vải bố mộc & nỉ", en: "Pine wood, matte PLA, cotton canvas & felt" },
+    material: { vi: "Gỗ tần bì, PLA mờ, vải bố mộc & nỉ", en: "Ash wood, matte PLA, cotton canvas & felt" },
     size: { vi: "Khoảng 140 × 85 × 110 mm", en: "Approx. 140 × 85 × 110 mm" }
   },
 
@@ -149,10 +149,10 @@ window.PRODUCTS = [
     name: { vi: "Đế Đỡ Mắt Kính Đệm Vải Bố", en: "Canvas & Wood Eyeglass Stand" },
     tagline: { vi: "Nâng niu tròng kính trên đệm vải bố mộc.", en: "Cradles your lenses on soft natural canvas." },
     desc: {
-      vi: "Đế gỗ thông phay sóng lót nỉ để gập gọn càng kính, kết hợp sống đỡ cầu mũi in 3D bọc vải bố mộc giúp nâng tròng kính lơ lửng, không chạm mặt cứng gây trầy xước.",
-      en: "A wave-carved pine base with a charcoal felt recess for folded temple arms and a canvas-upholstered 3D-printed nose bridge rest."
+      vi: "Đế gỗ tần bì phay sóng lót nỉ để gập gọn càng kính, kết hợp sống đỡ cầu mũi in 3D bọc vải bố mộc giúp nâng tròng kính lơ lửng, không chạm mặt cứng gây trầy xước.",
+      en: "A wave-carved ash base with a charcoal felt recess for folded temple arms and a canvas-upholstered 3D-printed nose bridge rest."
     },
-    material: { vi: "Gỗ thông, PLA mờ, vải bố mộc & nỉ", en: "Pine wood, matte PLA, cotton canvas & felt" },
+    material: { vi: "Gỗ tần bì, PLA mờ, vải bố mộc & nỉ", en: "Ash wood, matte PLA, cotton canvas & felt" },
     size: { vi: "Khoảng 130 × 70 × 65 mm", en: "Approx. 130 × 70 × 65 mm" }
   },
   {
@@ -160,12 +160,12 @@ window.PRODUCTS = [
     colors: ["#e5c79e", "#9caf88", "#f2efe9"],
     price: { vi: "99.000đ", en: "99,000₫" },
     name: { vi: "Giá Đỡ Mica Uốn Sóng & Đế Gỗ", en: "Wave Acrylic & Wood Stand" },
-    tagline: { vi: "Mica phay sóng uốn cong chữ S trên đế gỗ.", en: "S-curved wave acrylic anchored in solid pine." },
+    tagline: { vi: "Mica phay sóng uốn cong chữ S trên đế gỗ.", en: "S-curved wave acrylic anchored in solid ash." },
     desc: {
-      vi: "Tấm Mica Đài Loan dày 4mm được phay CNC rãnh sóng rồi gia nhiệt uốn cong chữ S công thái học trên khuôn 3D, cắm vào đế gỗ thông phay sóng kèm đệm đỡ PLA mờ.",
-      en: "4mm cast acrylic CNC-milled with vertical wave flutes and heat-bent into an ergonomic S-curve, anchored in a wave-milled pine base with a matte PLA lip."
+      vi: "Tấm Mica Đài Loan dày 4mm được phay CNC rãnh sóng rồi gia nhiệt uốn cong chữ S công thái học trên khuôn 3D, cắm vào đế gỗ tần bì phay sóng kèm đệm đỡ PLA mờ.",
+      en: "4mm cast acrylic CNC-milled with vertical wave flutes and heat-bent into an ergonomic S-curve, anchored in a wave-milled ash base with a matte PLA lip."
     },
-    material: { vi: "Mica Đài Loan 4mm uốn nhiệt, gỗ thông & PLA mờ", en: "4mm heat-bent acrylic, pine wood & matte PLA" },
+    material: { vi: "Mica Đài Loan 4mm uốn nhiệt, gỗ tần bì & PLA mờ", en: "4mm heat-bent acrylic, ash wood & matte PLA" },
     size: { vi: "Khoảng 110 × 95 × 125 mm", en: "Approx. 110 × 95 × 125 mm" }
   },
   {
@@ -175,10 +175,10 @@ window.PRODUCTS = [
     name: { vi: "Bảng Ghi Chú Vải Bố & Mica Uốn", en: "Canvas Magnetic Memo Easel" },
     tagline: { vi: "Ghim ý tưởng lên vải bố, gài nhanh vào kẹp mica.", en: "Pin notes on taut canvas, clip cards in bent acrylic." },
     desc: {
-      vi: "Đế gỗ thông phay sóng đỡ bảng nghiêng bọc vải bố lõi thép kèm 3 ghim nam châm in 3D đa màu; cạnh bên tích hợp cánh kẹp bằng Mica màu hổ phách uốn nhiệt chữ U.",
-      en: "A wave-milled pine base supporting a steel-core board upholstered in natural canvas, with 3 multicolor PLA magnetic pins and a heat-bent amber acrylic side clip."
+      vi: "Đế gỗ tần bì phay sóng đỡ bảng nghiêng bọc vải bố lõi thép kèm 3 ghim nam châm in 3D đa màu; cạnh bên tích hợp cánh kẹp bằng Mica màu hổ phách uốn nhiệt chữ U.",
+      en: "A wave-milled ash base supporting a steel-core board upholstered in natural canvas, with 3 multicolor PLA magnetic pins and a heat-bent amber acrylic side clip."
     },
-    material: { vi: "Vải bố mộc, gỗ thông, mica hổ phách & PLA từ tính", en: "Cotton canvas, pine, amber acrylic & magnetic PLA" },
+    material: { vi: "Vải bố mộc, gỗ tần bì, mica hổ phách & PLA từ tính", en: "Cotton canvas, ash, amber acrylic & magnetic PLA" },
     size: { vi: "Khoảng 155 × 115 × 48 mm", en: "Approx. 155 × 115 × 48 mm" }
   },
   {
@@ -188,10 +188,10 @@ window.PRODUCTS = [
     name: { vi: "Khay Gỗ Viền Sóng Lót Vải Bố", en: "Wave Wood & Canvas Valet Tray" },
     tagline: { vi: "Đáy vải bố êm, vách ngăn PLA trượt linh hoạt.", en: "Soft canvas floor with a sliding PLA divider." },
     desc: {
-      vi: "Khung khay gỗ thông phay gợn sóng bên ngoài, mặt đáy lót vải bố mộc êm ái, đi kèm vách ngăn phụ kiện in 3D PLA mờ trượt dọc rãnh gỗ để tùy chỉnh kích thước ngăn.",
-      en: "A CNC-milled pine frame with wave-fluted exterior walls, a natural cotton canvas floor, and a removable matte PLA divider that slides along the wooden rails."
+      vi: "Khung khay gỗ tần bì phay gợn sóng bên ngoài, mặt đáy lót vải bố mộc êm ái, đi kèm vách ngăn phụ kiện in 3D PLA mờ trượt dọc rãnh gỗ để tùy chỉnh kích thước ngăn.",
+      en: "A CNC-milled ash frame with wave-fluted exterior walls, a natural cotton canvas floor, and a removable matte PLA divider that slides along the wooden rails."
     },
-    material: { vi: "Gỗ thông phay sóng, vải bố mộc & PLA mờ", en: "Wave-milled pine, cotton canvas & matte PLA" },
+    material: { vi: "Gỗ tần bì phay sóng, vải bố mộc & PLA mờ", en: "Wave-milled ash, cotton canvas & matte PLA" },
     size: { vi: "Khoảng 210 × 115 × 24 mm", en: "Approx. 210 × 115 × 24 mm" }
   },
   {
@@ -201,10 +201,10 @@ window.PRODUCTS = [
     name: { vi: "Thanh Gỗ Sóng Hít Chìa Khóa", en: "Magnetic Wave Wood Key Bar" },
     tagline: { vi: "Nam châm đúc ngầm trong lõi móc khóa in 3D.", en: "Embedded magnets inside 3D-printed geometric keytags." },
     desc: {
-      vi: "Thanh treo tường gỗ sồi và gỗ thông phay sóng đi kèm 3 móc khóa hình học in 3D PLA mờ có đúc ngầm nam châm Neodymium ngay trong lõi nhựa, tự động hít gọn lên mặt gỗ.",
-      en: "A wave-milled oak and pine wall bar paired with three geometric matte PLA keytags with Neodymium magnets embedded inside the print core."
+      vi: "Thanh treo tường gỗ sồi và gỗ tần bì phay sóng đi kèm 3 móc khóa hình học in 3D PLA mờ có đúc ngầm nam châm Neodymium ngay trong lõi nhựa, tự động hít gọn lên mặt gỗ.",
+      en: "A wave-milled oak and ash wall bar paired with three geometric matte PLA keytags with Neodymium magnets embedded inside the print core."
     },
-    material: { vi: "Gỗ sồi/thông, PLA mờ đúc ngầm nam châm & khoen inox", en: "Oak/pine, magnet-embedded PLA & steel rings" },
+    material: { vi: "Gỗ sồi/tần bì, PLA mờ đúc ngầm nam châm & khoen inox", en: "Oak/ash, magnet-embedded PLA & steel rings" },
     size: { vi: "Thanh gỗ khoảng 165 × 48 × 20 mm", en: "Bar approx. 165 × 48 × 20 mm" }
   },
   {
@@ -214,10 +214,10 @@ window.PRODUCTS = [
     name: { vi: "Bộ Đôi Chậu Xoắn Khay Gỗ Lót Bần", en: "Dual Spiral Planters on Wood Tray" },
     tagline: { vi: "Hai chậu gân xoắn trên khay gỗ sóng lót bần.", en: "Twin spiral planters on a cork-lined wave wood tray." },
     desc: {
-      vi: "Bộ 2 chậu mini in 3D gân sóng xoắn (1 cao, 1 thấp) có lưới thoát nước ẩn, đặt trong hai hốc tròn lót gỗ bần thấm nước trên khay gỗ thông phay rãnh sóng.",
-      en: "Two helical-ribbed matte PLA mini planters (tall and short) with hidden drainage grids, resting in cork-lined drip wells on a wave-milled pine tray."
+      vi: "Bộ 2 chậu mini in 3D gân sóng xoắn (1 cao, 1 thấp) có lưới thoát nước ẩn, đặt trong hai hốc tròn lót gỗ bần thấm nước trên khay gỗ tần bì phay rãnh sóng.",
+      en: "Two helical-ribbed matte PLA mini planters (tall and short) with hidden drainage grids, resting in cork-lined drip wells on a wave-milled ash tray."
     },
-    material: { vi: "PLA mờ, khay gỗ thông CNC & lót gỗ bần (cork)", en: "Matte PLA, CNC pine tray & natural cork pads" },
+    material: { vi: "PLA mờ, khay gỗ tần bì CNC & lót gỗ bần (cork)", en: "Matte PLA, CNC ash tray & natural cork pads" },
     size: { vi: "Tổng thể khoảng 185 × 95 × 90 mm", en: "Overall approx. 185 × 95 × 90 mm" }
   },
 
@@ -229,10 +229,10 @@ window.PRODUCTS = [
     name: { vi: "Bộ lót ly Gỗ", en: "Wood Coaster Set" },
     tagline: { vi: "Hoa văn khắc trên vân gỗ tự nhiên.", en: "Patterns carved into natural grain." },
     desc: {
-      vi: "Bộ lót ly gỗ sồi và gỗ thông với rãnh đồng tâm được phay CNC chính xác, chà nhám mịn và lau dầu thủ công.",
-      en: "Oak and pine coasters with concentric geometric grooves precisely CNC-milled and hand finished."
+      vi: "Bộ lót ly gỗ sồi và gỗ tần bì với rãnh đồng tâm được phay CNC chính xác, chà nhám mịn và lau dầu thủ công.",
+      en: "Oak and ash coasters with concentric geometric grooves precisely CNC-milled and hand finished."
     },
-    material: { vi: "Gỗ sồi, gỗ thông", en: "Oak, pine" },
+    material: { vi: "Gỗ sồi, gỗ tần bì", en: "Oak, ash" },
     size: { vi: "Đường kính khoảng 95 mm", en: "Approx. 95 mm diameter" }
   },
   {
@@ -245,7 +245,7 @@ window.PRODUCTS = [
       vi: "Khay chia ngăn phay từ gỗ nguyên khối, giữ bút, thẻ và những vật dụng nhỏ luôn ngăn nắp.",
       en: "A compartment tray milled from solid wood to keep pens, cards and small things in order."
     },
-    material: { vi: "Gỗ sồi, gỗ thông nguyên khối", en: "Solid oak, pine" },
+    material: { vi: "Gỗ sồi, gỗ tần bì nguyên khối", en: "Solid oak, ash" },
     size: { vi: "Khoảng 240 × 120 mm", en: "Approx. 240 × 120 mm" }
   }
 ];
